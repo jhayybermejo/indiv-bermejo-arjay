@@ -6,6 +6,13 @@ public class AgeCategorizer_Activity {
 
         int age = 28;
 
+        boolean hasSeniorId =true;
+
+        String category;
+        String discount = "";
+
+
+
         System.out.println("========================================");
         System.out.println("        AGE CATEGORIZER ACTIVITY");
         System.out.println("========================================");
@@ -15,7 +22,7 @@ public class AgeCategorizer_Activity {
             System.out.println("========================================");
             return;
         }
-        String category;
+        String Category;
 
         if (age <= 2) {
             category = "Baby";
@@ -29,10 +36,19 @@ public class AgeCategorizer_Activity {
             category = "Adult";
         } else {
             category = "Senior";
+
+            // Nested if
+
+            if (hasSeniorId) {
+            }else {
+                discount = "No discount (Senior ID required)";
+
+            }
         }
 
         System.out.println("Age      : " + age);
         System.out.println("Category : " + category);
         System.out.println("========================================");
+        System.out.println("Discount");
     }
 }
