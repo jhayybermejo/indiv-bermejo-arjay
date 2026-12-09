@@ -7,38 +7,42 @@ public class GradesAverageReport_Activity {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        String[] students = {"Ryan", "bella", "Jc", "Krista"};
-        int numStudents = students.length;
+        System.out.print("Enter number of students: ");
+        int numStudents = Integer.parseInt(scanner.nextLine().trim());
 
         System.out.print("Enter number of subjects: ");
-        int numSubjects = scanner.nextInt();
-        scanner.nextLine();
+        int numSubjects = Integer.parseInt(scanner.nextLine().trim());
 
         String[] subjects = new String[numSubjects];
+        String[] students = new String[numStudents];
         double[][] grades = new double[numStudents][numSubjects];
+        String[][] rawGrades = new String[numStudents][numSubjects];
         double[] averages = new double[numStudents];
 
         System.out.println("\nEnter subject names:");
         for (int j = 0; j < numSubjects; j++) {
             System.out.print("Subject " + (j + 1) + ": ");
-            subjects[j] = scanner.nextLine();
+            subjects[j] = scanner.nextLine().trim();
         }
 
         for (int i = 0; i < numStudents; i++) {
-            System.out.println("\nStudent " + (i + 1) + ": " + students[i]);
+            System.out.print("\nName of Student " + (i + 1) + ": ");
+            students[i] = scanner.nextLine().trim();
+
             System.out.println("Enter grades for each subject:");
             double sum = 0;
             for (int j = 0; j < numSubjects; j++) {
                 System.out.print(subjects[j] + ": ");
-                grades[i][j] = scanner.nextDouble();
+                String inputGrade = scanner.nextLine().trim();
+                rawGrades[i][j] = inputGrade;
+                grades[i][j] = Double.parseDouble(inputGrade);
                 sum = sum + grades[i][j];
             }
-            scanner.nextLine();
 
             averages[i] = sum / numSubjects;
         }
 
-        int studentWidth = 7;
+        int studentWidth = 7; // "Student"
         for (int i = 0; i < numStudents; i++) {
             if (students[i].length() > studentWidth) {
                 studentWidth = students[i].length();
@@ -47,14 +51,21 @@ public class GradesAverageReport_Activity {
 
         int[] subjectWidths = new int[numSubjects];
         for (int j = 0; j < numSubjects; j++) {
-            if (subjects[j].length() > 6) {
-                subjectWidths[j] = subjects[j].length();
-            } else {
-                subjectWidths[j] = 6;
+            subjectWidths[j] = subjects[j].length();
+            for (int i = 0; i < numStudents; i++) {
+                if (rawGrades[i][j].length() > subjectWidths[j]) {
+                    subjectWidths[j] = rawGrades[i][j].length();
+                }
             }
         }
 
-        int avgWidth = 7;
+        int avgWidth = 7; // "Average"
+        for (int i = 0; i < numStudents; i++) {
+            String avgStr = String.format("%.2f", averages[i]);
+            if (avgStr.length() > avgWidth) {
+                avgWidth = avgStr.length();
+            }
+        }
 
         System.out.println("\nGrades Report");
 
@@ -72,11 +83,7 @@ public class GradesAverageReport_Activity {
             System.out.printf("| %-" + studentWidth + "s ", students[i]);
 
             for (int j = 0; j < numSubjects; j++) {
-                if (grades[i][j] % 1 == 0) {
-                    System.out.printf("| %-" + subjectWidths[j] + ".0f ", grades[i][j]);
-                } else {
-                    System.out.printf("| %-" + subjectWidths[j] + ".2f ", grades[i][j]);
-                }
+                System.out.printf("| %-" + subjectWidths[j] + "s ", rawGrades[i][j]);
             }
 
             System.out.printf("| %-" + avgWidth + ".2f |\n", averages[i]);
